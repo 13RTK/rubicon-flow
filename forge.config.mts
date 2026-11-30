@@ -70,7 +70,7 @@ const config: ForgeConfig = {
       config: {
         repository: {
           owner: '13RTK',
-          name: 'github-repo-name',
+          name: 'rubicon-flow',
         },
         prerelease: false,
         draft: true,
