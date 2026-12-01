@@ -1,14 +1,26 @@
 name: release
-on: push
+on: workflow_dispatch
 jobs:
   build:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6.1.0
       - uses: actions/setup-node@v7.1.0
+        with: 
+          node-version: 26
       - uses: pnpm/action-setup@v6.1.1
         with:
           version: 12.23.0
+          cache: true
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm
       - run: pn i
       - run: pn make
       - uses: actions/upload-artifact@v7.0.2
