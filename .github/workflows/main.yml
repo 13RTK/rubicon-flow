@@ -51,9 +51,9 @@ jobs:
       - run: pn i
       - uses: actions/download-artifact@v8.0.2
         with:
-          name: rubicon-flow-*
+          pattern: rubicon-flow-*
           path: out/make
-          merge-muliple: true
+          merge-multiple: true
       - run: pn release -- --from-make
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
