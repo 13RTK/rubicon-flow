@@ -11,7 +11,7 @@ export default defineConfig({
 
   build: {
     rolldownOptions: {
-      external: ['@libsql/darwin-arm64'],
+      external: ['@libsql/client'],
     },
   },
 });
